@@ -1,0 +1,43 @@
+.stage {
+  --stage: #57514b;
+  --on: #fff;
+  --off: #14110f;
+  background: var(--stage);
+  color: var(--on);
+  padding: 12px var(--gutter) clamp(28px, 4vw, 56px);
+  transition: background-color 0.25s;
+}
+.stage[data-level='0'] { --stage: #b52c15; }
+.stage[data-level='1'] { --stage: #ef7d2d; --on: #14110f; --off: #fff; }
+.stage[data-level='2'] { --stage: #f2bd2c; --on: #14110f; --off: #fff; }
+.stage[data-level='3'] { --stage: #1f6f78; }
+.stage[data-level='4'] { --stage: #123f52; }
+
+h1 { margin-block: 20px 18px; }
+#privacy { margin-top: 10px; }
+
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin-top: clamp(24px, 4vw, 44px); }
+.level { font-size: clamp(64px, 13vw, 150px); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; }
+.verdict p:last-child { font-size: 18px; max-width: 38ch; }
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-block: 20px 28px; }
+.meter i { height: 12px; border: 2px solid currentColor; }
+.meter i[data-on] { background: currentColor; }
+
+.parts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.parts li {
+  display: grid; align-content: space-between; gap: 6px; max-width: 100%; padding: 10px 14px;
+  border: 2px dashed currentColor; border-radius: 4px;
+}
+.parts li[data-known] { background: var(--on); color: var(--off); border: 2px solid var(--on); }
+.stage:not([data-level='1'], [data-level='2']) .parts li[data-known] { color: #14110f; }
+.token { font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.15; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.attack { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+.attack dt { font-weight: 600; }
+.attack small { display: block; font-size: 14px; font-weight: 400; color: var(--soft); }
+.attack dd { font-size: 20px; font-weight: 700; text-align: right; max-width: 11ch; line-height: 1.2; }
+.bar { grid-column: 1 / -1; height: 8px; background: var(--rule); }
+.bar i { display: block; height: 100%; background: var(--ink); transition: width 0.25s; }
+.fields { display: grid; gap: 14px; margin-top: 16px; }
+.fields label { display: grid; gap: 4px; font-weight: 600; }
+.fields input { min-height: 46px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--soft); border-radius: 4px; font-weight: 400; }

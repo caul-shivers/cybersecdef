@@ -1,0 +1,31 @@
+.intro { padding: clamp(24px, 3.4vw, 44px) var(--gutter); }
+.intro p { margin-top: 10px; max-width: 62ch; }
+
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.check {
+  display: flex; flex-direction: column; gap: 12px; min-height: 380px;
+  padding: clamp(24px, 3vw, 40px) var(--gutter); background: #123f52; color: #fff; transition: background-color 0.25s;
+}
+.check + .check { background: #57514b; }
+.check[data-found='true'] { background: #b52c15; }
+.check[data-found='false'] { background: #1f6f78; }
+/* Two answers of the same colour still need an edge between them. */
+.check + .check { box-shadow: -2px 0 var(--bg), 0 -2px var(--bg); }
+.check .entry input { flex-basis: 150px; }
+.answer { margin-top: 24px; max-width: 52ch; }
+.big { font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-bottom: 12px; }
+
+.breaches { margin-bottom: clamp(36px, 5vw, 64px); }
+.breaches ul { list-style: none; margin-top: 16px; border-top: 2px solid var(--ink); }
+.breaches li {
+  display: grid; grid-template-columns: 110px minmax(0, 2fr) minmax(0, 1fr); gap: 12px clamp(20px, 3vw, 48px);
+  padding-block: 20px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere;
+}
+.year { font-size: 28px; font-weight: 700; line-height: 1.1; }
+h3, h4 { margin: 0; line-height: 1.2; }
+h3 { font-size: 22px; }
+h4 { font-size: 16px; margin-bottom: 4px; }
+.facts { color: var(--soft); margin-block: 4px 8px; }
+.columns section > p { margin-top: 12px; }
+.lower a { color: inherit; }
+@media (max-width: 700px) { .breaches li { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
